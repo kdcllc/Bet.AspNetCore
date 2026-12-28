@@ -48,3 +48,14 @@ Steps to enable this within your project
 ```html
     <google-recaptcha></google-recaptcha>
 ```
+
+4. Provide your own reCAPTCHA pair
+
+Keep the pair out of source control. For local development, run this in the web project's folder:
+
+```bash
+    dotnet user-secrets set "GoogleReCaptchaOptions:ClientKey" "<your site key>"
+    dotnet user-secrets set "GoogleReCaptchaOptions:SecretKey" "<your secret key>"
+```
+
+In production, set the same two names from Azure Key Vault or environment variables (`GoogleReCaptchaOptions__ClientKey` and `GoogleReCaptchaOptions__SecretKey`).
